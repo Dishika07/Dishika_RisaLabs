@@ -35,7 +35,7 @@ export const Route = createFileRoute("/api/ai")({
           if (e instanceof RateLimitError) {
             return Response.json({ error: { type: "rate_limit_error", message: "Too many requests" } }, { status: 429 });
           }
-          console.error("AI gateway error", e instanceof GatewayError ? e.code : e);
+          console.error("AI gateway error", e instanceof GatewayError ? e.code : String(e));
           return Response.json({ error: { type: "upstream_error", message: "The assistant is unavailable right now." } });
         }
       },
