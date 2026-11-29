@@ -1,0 +1,11 @@
+[
+ {"capability":"code","source":"public/growth-center.html (single-file app)","outcome":"served as-is, full-screen at /","status":"migrated","next_action":"none"},
+ {"capability":"schema","source":"gc_docs table","outcome":"recreated in Lovable Cloud","status":"migrated","next_action":"none"},
+ {"capability":"records","source":"gc_docs rows (tasks, escalations, edits, decisions, campaignMeta, state)","outcome":"no export attached; starts empty","status":"pending","next_action":"user may export gc_docs rows as CSV/JSON"},
+ {"capability":"auth identities","source":"none (anonymous browser ids + optional shared APP_PASSWORD)","outcome":"kept: optional shared password","status":"migrated","next_action":"user sets APP_PASSWORD if wanted"},
+ {"capability":"store endpoint","source":"supabase/functions/store","outcome":"TanStack server route /api/store","status":"migrated","next_action":"none"},
+ {"capability":"ai copilot","source":"supabase/functions/ai -> Anthropic API (ANTHROPIC_API_KEY)","outcome":"server route /api/ai via Lovable AI Gateway, Anthropic Claude models, no key needed","status":"migrated","next_action":"none"},
+ {"capability":"raw-dataset.json","source":"public/","outcome":"copied to public/ (Route B only)","status":"migrated","next_action":"none"},
+ {"capability":"secrets","source":"ANTHROPIC_API_KEY, APP_PASSWORD, SUPABASE_*","outcome":"Anthropic key replaced by Gateway; Supabase vars provided by Cloud; APP_PASSWORD optional","status":"migrated","next_action":"none"},
+ {"capability":"verification","source":"-","outcome":"page loads, saving round-trip and assistant replies checked","status":"verified","next_action":"none"}
+]

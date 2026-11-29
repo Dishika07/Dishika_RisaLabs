@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Growth Center (migrated)
+- The product is the single file public/growth-center.html, shown full-screen in an iframe at /; keep edits to it minimal so it stays identical to the original.
+- Its window.GC_API points at same-origin /api/store and /api/ai server routes (replacing the original Supabase edge functions).
+- /api/store reads/writes public.gc_docs with the service-role client; the table has RLS on and no policies, so only server code reaches it.
+- /api/ai forwards Anthropic Messages-format payloads to Claude via the Lovable AI Gateway (generateMessage), because the page runs its own tool loop on that format.
+- Both routes enforce the shared APP_PASSWORD secret only when it is set, matching the original behaviour.
