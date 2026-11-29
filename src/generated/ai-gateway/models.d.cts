@@ -9,7 +9,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
  */
-declare namespace ModelContract_2cd37409a483435a {
+declare namespace ModelContract_cfe0652e9d685783 {
 export type paths = Record<string, never>;
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1504,10 +1504,6 @@ export interface components {
             
             type: "adaptive";
         };
-        BetaThinkingConfigDisabledParam: {
-            
-            type: "disabled";
-        };
         BetaThinkingTurnsParam: {
             
             type: "thinking_turns";
@@ -1597,11 +1593,6 @@ export interface components {
             
             type: "tool_reference";
         };
-        BetaToolChoiceAnyParam: {
-            disable_parallel_tool_use?: boolean;
-            
-            type: "any";
-        };
         BetaToolChoiceAutoParam: {
             disable_parallel_tool_use?: boolean;
             
@@ -1610,12 +1601,6 @@ export interface components {
         BetaToolChoiceNoneParam: {
             
             type: "none";
-        };
-        BetaToolChoiceToolParam: {
-            disable_parallel_tool_use?: boolean;
-            name: string;
-            
-            type: "tool";
         };
         BetaToolComputerUse20241022: {
             allowed_callers?: ("direct" | "code_execution_20250825" | "code_execution_20260120" | "code_execution_20260521")[] | null;
@@ -2392,7 +2377,7 @@ export interface components {
             messages: components["schemas"]["BetaMessageParam"][];
             metadata?: components["schemas"]["BetaMetadataParam"];
             
-            model: "anthropic/claude-sonnet-5";
+            model: "anthropic/claude-opus-5-5";
             output_config?: components["schemas"]["BetaOutputConfigParam"];
             
             service_tier?: "auto" | "standard_only";
@@ -2402,8 +2387,8 @@ export interface components {
             system?: string | components["schemas"]["BetaTextBlockParam"][];
             
             temperature?: 1;
-            thinking?: components["schemas"]["BetaThinkingConfigDisabledParam"] | components["schemas"]["BetaThinkingConfigAdaptiveParam"];
-            tool_choice?: components["schemas"]["BetaToolChoiceAutoParam"] | components["schemas"]["BetaToolChoiceAnyParam"] | components["schemas"]["BetaToolChoiceToolParam"] | components["schemas"]["BetaToolChoiceNoneParam"];
+            thinking?: components["schemas"]["BetaThinkingConfigAdaptiveParam"];
+            tool_choice?: components["schemas"]["BetaToolChoiceAutoParam"] | components["schemas"]["BetaToolChoiceNoneParam"];
             tools?: (components["schemas"]["BetaToolParam"] | components["schemas"]["BetaToolBash20241022Param"] | components["schemas"]["BetaToolBash20250124Param"] | components["schemas"]["BetaCodeExecutionTool20250522Param"] | components["schemas"]["BetaCodeExecutionTool20250825Param"] | components["schemas"]["BetaCodeExecutionTool20260120Param"] | components["schemas"]["BetaCodeExecutionTool20260521Param"] | components["schemas"]["BetaBrowserToolset20260801Param"] | components["schemas"]["BetaToolComputerUse20241022Param"] | components["schemas"]["BetaMemoryTool20250818Param"] | components["schemas"]["BetaToolComputerUse20250124Param"] | components["schemas"]["BetaToolTextEditor20241022Param"] | components["schemas"]["BetaToolComputerUse20251124Param"] | components["schemas"]["BetaComputerToolset20260801Param"] | components["schemas"]["BetaToolTextEditor20250124Param"] | components["schemas"]["BetaToolTextEditor20250429Param"] | components["schemas"]["BetaToolTextEditor20250728Param"] | components["schemas"]["BetaWebSearchTool20250305Param"] | components["schemas"]["BetaWebFetchTool20250910Param"] | components["schemas"]["BetaWebSearchTool20260209Param"] | components["schemas"]["BetaWebFetchTool20260209Param"] | components["schemas"]["BetaWebFetchTool20260309Param"] | components["schemas"]["BetaWebSearchTool20260318Param"] | components["schemas"]["BetaWebFetchTool20260318Param"] | components["schemas"]["BetaToolSearchToolBm25_20251119Param"] | components["schemas"]["BetaToolSearchToolRegex20251119Param"] | components["schemas"]["BetaMCPToolsetParam"])[];
             
             top_p?: number;
@@ -4140,7 +4125,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
  */
-declare namespace ModelContract_016da3c7828e329e {
+declare namespace ModelContract_d123610543e5f5ed {
 export type paths = Record<string, never>;
 export type webhooks = Record<string, never>;
 export interface components {
@@ -5635,9 +5620,9 @@ export interface components {
             
             type: "adaptive";
         };
-        BetaThinkingConfigDisabledParam: {
+        BetaThinkingConfigBetweenToolsParam: {
             
-            type: "disabled";
+            type: "between_tools";
         };
         BetaThinkingTurnsParam: {
             
@@ -5728,11 +5713,6 @@ export interface components {
             
             type: "tool_reference";
         };
-        BetaToolChoiceAnyParam: {
-            disable_parallel_tool_use?: boolean;
-            
-            type: "any";
-        };
         BetaToolChoiceAutoParam: {
             disable_parallel_tool_use?: boolean;
             
@@ -5741,12 +5721,6 @@ export interface components {
         BetaToolChoiceNoneParam: {
             
             type: "none";
-        };
-        BetaToolChoiceToolParam: {
-            disable_parallel_tool_use?: boolean;
-            name: string;
-            
-            type: "tool";
         };
         BetaToolComputerUse20241022: {
             allowed_callers?: ("direct" | "code_execution_20250825" | "code_execution_20260120" | "code_execution_20260521")[] | null;
@@ -6523,7 +6497,7 @@ export interface components {
             messages: components["schemas"]["BetaMessageParam"][];
             metadata?: components["schemas"]["BetaMetadataParam"];
             
-            model: "anthropic/claude-haiku-5-5";
+            model: "anthropic/claude-sonnet-5-5";
             output_config?: components["schemas"]["BetaOutputConfigParam"];
             
             service_tier?: "auto" | "standard_only";
@@ -6533,8 +6507,8 @@ export interface components {
             system?: string | components["schemas"]["BetaTextBlockParam"][];
             
             temperature?: 1;
-            thinking?: components["schemas"]["BetaThinkingConfigDisabledParam"] | components["schemas"]["BetaThinkingConfigAdaptiveParam"];
-            tool_choice?: components["schemas"]["BetaToolChoiceAutoParam"] | components["schemas"]["BetaToolChoiceAnyParam"] | components["schemas"]["BetaToolChoiceToolParam"] | components["schemas"]["BetaToolChoiceNoneParam"];
+            thinking?: components["schemas"]["BetaThinkingConfigAdaptiveParam"] | components["schemas"]["BetaThinkingConfigBetweenToolsParam"];
+            tool_choice?: components["schemas"]["BetaToolChoiceAutoParam"] | components["schemas"]["BetaToolChoiceNoneParam"];
             tools?: (components["schemas"]["BetaToolParam"] | components["schemas"]["BetaToolBash20241022Param"] | components["schemas"]["BetaToolBash20250124Param"] | components["schemas"]["BetaCodeExecutionTool20250522Param"] | components["schemas"]["BetaCodeExecutionTool20250825Param"] | components["schemas"]["BetaCodeExecutionTool20260120Param"] | components["schemas"]["BetaCodeExecutionTool20260521Param"] | components["schemas"]["BetaBrowserToolset20260801Param"] | components["schemas"]["BetaToolComputerUse20241022Param"] | components["schemas"]["BetaMemoryTool20250818Param"] | components["schemas"]["BetaToolComputerUse20250124Param"] | components["schemas"]["BetaToolTextEditor20241022Param"] | components["schemas"]["BetaToolComputerUse20251124Param"] | components["schemas"]["BetaComputerToolset20260801Param"] | components["schemas"]["BetaToolTextEditor20250124Param"] | components["schemas"]["BetaToolTextEditor20250429Param"] | components["schemas"]["BetaToolTextEditor20250728Param"] | components["schemas"]["BetaWebSearchTool20250305Param"] | components["schemas"]["BetaWebFetchTool20250910Param"] | components["schemas"]["BetaWebSearchTool20260209Param"] | components["schemas"]["BetaWebFetchTool20260209Param"] | components["schemas"]["BetaWebFetchTool20260309Param"] | components["schemas"]["BetaWebSearchTool20260318Param"] | components["schemas"]["BetaWebFetchTool20260318Param"] | components["schemas"]["BetaToolSearchToolBm25_20251119Param"] | components["schemas"]["BetaToolSearchToolRegex20251119Param"] | components["schemas"]["BetaMCPToolsetParam"])[];
             
             top_p?: number;
@@ -8266,7 +8240,7 @@ declare module "@lovable.dev/ai-gateway" {
   interface GeneratedModelsBySurface {
     "chat-completions": "google/gemini-2.5-flash" | "google/gemini-2.5-flash-image" | "google/gemini-2.5-flash-lite" | "google/gemini-2.5-pro" | "google/gemini-3-flash-preview" | "google/gemini-3-pro-image" | "google/gemini-3.1-flash-image" | "google/gemini-3.1-flash-lite" | "google/gemini-3.1-pro-preview" | "google/gemini-3.5-flash" | "google/gemini-3.6-flash" | "google/gemini-3.7-flash" | "google/gemini-3.8-flash" | "openai/chat-latest" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.2" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.5" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra";
     "responses": "openai/chat-latest" | "openai/gpt-5" | "openai/gpt-5-mini" | "openai/gpt-5-nano" | "openai/gpt-5.2" | "openai/gpt-5.4" | "openai/gpt-5.4-mini" | "openai/gpt-5.4-nano" | "openai/gpt-5.4-pro" | "openai/gpt-5.5" | "openai/gpt-5.5-pro" | "openai/gpt-5.6-luna" | "openai/gpt-5.6-sol" | "openai/gpt-5.6-terra" | "openai/gpt-6-astra";
-    "messages": "anthropic/claude-haiku-5-5" | "anthropic/claude-sonnet-5";
+    "messages": "anthropic/claude-opus-5-5" | "anthropic/claude-sonnet-5-5";
     "interactions": never;
     "image-generation": "google/gemini-2.5-flash-image" | "google/gemini-3-pro-image" | "google/gemini-3.1-flash-image" | "google/gemini-3.1-flash-lite-image" | "openai/gpt-image-1-mini" | "openai/gpt-image-2";
     "image-edit": "openai/gpt-image-1-mini" | "openai/gpt-image-2";
@@ -8279,21 +8253,21 @@ declare module "@lovable.dev/ai-gateway" {
     "live": never;
   }
   interface MessagesFieldsByModel {
-    "anthropic/claude-sonnet-5": ModelContract_2cd37409a483435a.components["schemas"]["MessagesRequest"];
+    "anthropic/claude-opus-5-5": ModelContract_cfe0652e9d685783.components["schemas"]["MessagesRequest"];
   }
   interface MessagesResponseByModel {
-    "anthropic/claude-sonnet-5": ModelContract_2cd37409a483435a.components["schemas"]["MessagesResponse"];
+    "anthropic/claude-opus-5-5": ModelContract_cfe0652e9d685783.components["schemas"]["MessagesResponse"];
   }
   interface MessagesEventByModel {
-    "anthropic/claude-sonnet-5": ModelContract_2cd37409a483435a.components["schemas"]["MessagesEvent"];
+    "anthropic/claude-opus-5-5": ModelContract_cfe0652e9d685783.components["schemas"]["MessagesEvent"];
   }
   interface MessagesFieldsByModel {
-    "anthropic/claude-haiku-5-5": ModelContract_016da3c7828e329e.components["schemas"]["MessagesRequest"];
+    "anthropic/claude-sonnet-5-5": ModelContract_d123610543e5f5ed.components["schemas"]["MessagesRequest"];
   }
   interface MessagesResponseByModel {
-    "anthropic/claude-haiku-5-5": ModelContract_016da3c7828e329e.components["schemas"]["MessagesResponse"];
+    "anthropic/claude-sonnet-5-5": ModelContract_d123610543e5f5ed.components["schemas"]["MessagesResponse"];
   }
   interface MessagesEventByModel {
-    "anthropic/claude-haiku-5-5": ModelContract_016da3c7828e329e.components["schemas"]["MessagesEvent"];
+    "anthropic/claude-sonnet-5-5": ModelContract_d123610543e5f5ed.components["schemas"]["MessagesEvent"];
   }
 }

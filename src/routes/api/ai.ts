@@ -11,7 +11,7 @@ const Body = z.object({
   fast: z.boolean().optional(),
 });
 
-type Payload = Parameters<typeof generateMessage<"anthropic/claude-sonnet-5">>[0];
+type Payload = Parameters<typeof generateMessage<"anthropic/claude-opus-5-5">>[0];
 
 export const Route = createFileRoute("/api/ai")({
   server: {
@@ -23,8 +23,8 @@ export const Route = createFileRoute("/api/ai")({
         if (!parsed.success) return Response.json({ error: { type: "invalid_request", message: "Bad request" } }, { status: 400 });
         const { messages, tools, fast } = parsed.data;
         const payload = {
-          model: fast ? "anthropic/claude-haiku-5-5" : "anthropic/claude-sonnet-5",
-          max_tokens: 1500,
+          model: fast ? "anthropic/claude-sonnet-5-5" : "anthropic/claude-opus-5-5",
+          max_tokens: 4096,
           messages,
           ...(tools && tools.length ? { tools } : {}),
         } as unknown as Payload;

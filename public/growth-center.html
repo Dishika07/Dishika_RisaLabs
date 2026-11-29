@@ -288,7 +288,7 @@ window.GC_API = {store: '/api/store', ai: '/api/ai', headers: {}};
     const exec = Object.fromEntries((opts.tools || []).map(t => [t.name, t]));
     const messages = input.map(m => ({role: m.role, content: m.content}));
     let text = '';
-    for (let round = 0; round < 8; round++) {
+    for (let round = 0; round < 12; round++) {
       if (opts.signal && opts.signal.aborted) throw {code: 'cancelled', text};
       const res = await call(API.ai, {messages, tools, fast: opts.modelTier === 'quick'});
       if (res.error) throw {code: res.error.type === 'rate_limit_error' ? 'rate_limited' : 'upstream_error', message: res.error.message};
